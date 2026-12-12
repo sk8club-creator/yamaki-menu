@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>やまき 注文（お店用）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3efe6;font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;color:#181817}
+header{position:sticky;top:0;z-index:5;background:#181817;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;flex:1;min-width:140px}
+header button{font-size:15px;padding:8px 12px;border-radius:8px;border:1px solid #888;background:#333;color:#fff}
+header button.on{background:#b3261e;border-color:#b3261e}
+#login{max-width:360px;margin:60px auto;padding:20px;text-align:center}
+#login input{font-size:28px;width:100%;padding:12px;text-align:center;letter-spacing:8px;border:2px solid #181817;border-radius:10px}
+#login button{margin-top:14px;width:100%;font-size:20px;padding:14px;border:0;border-radius:10px;background:#b3261e;color:#fff}
+#msg{color:#b3261e;margin-top:10px;min-height:1.5em}
+#list{max-width:900px;margin:0 auto;padding:12px;display:grid;gap:12px}
+.card{background:#fff;border-radius:12px;border-left:10px solid #b3261e;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.card.done{border-left-color:#9a9a9a;opacity:.6}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.seat{font-size:26px;font-weight:700}
+.time{font-size:16px;color:#555}
+.items{white-space:pre-wrap;font-size:20px;line-height:1.5;margin:8px 0}
+.note{background:#fff3cd;border-radius:6px;padding:6px 8px;font-size:17px;margin-bottom:8px}
+.bot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.total{font-size:17px;color:#444}
+.btn{font-size:18px;padding:12px 18px;border-radius:10px;border:0;background:#2e7d32;color:#fff}
+.card.done .btn{background:#777}
+#empty{text-align:center;color:#666;padding:40px 0}
+#stat{font-size:13px;color:#ccc;width:100%}
+</style></head><body>
+<div id="login">
+  <h2>お店用の注文画面</h2>
+  <input id="pw" type="password" inputmode="numeric" autocomplete="off" placeholder="パスワード">
+  <button id="go">ひらく</button>
+  <div id="msg"></div>
+</div>
+<div id="app" style="display:none">
+  <header>
+    <h1>やまき 注文</h1>
+    <button id="tab">未対応だけ</button>
+    <button id="snd">音：OFF</button>
+    <button id="out">とじる</button>
+    <div id="stat"></div>
+  </header>
+  <div id="list"></div>
+</div>
+<script>
+var ENDPOINT='https://script.google.com/macros/s/AKfycbyXklP3YYnYB-NxRB3PS5Nsv51O9L_m1HxBx7qLbs79Q9UIuTc6MNz3wZTUF9k1f7dM/exec';
+var pass='',orders=[],onlyOpen=true,soundOn=false,seen=null,timer=null,ac=null;
+function $(i){return document.getElementById(i)}
+function api(body){
+  var c=new AbortController();var t=setTimeout(function(){c.abort()},20000);
+  return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:c.signal})
+    .then(function(r){clearTimeout(t);return r.json()});
+}
+function ss(k,v){try{if(v===null)sessionStorage.removeItem(k);else if(v===undefined)return sessionStorage.getItem(k);else sessionStorage.setItem(k,v)}catch(e){}return null}
+function beep(){
+  if(!soundOn)return;
+  try{
+    if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();
+    for(var i=0;i<3;i++){var o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
+      o.frequency.value=880;g.gain.value=0.2;o.start(ac.currentTime+i*0.3);o.stop(ac.currentTime+i*0.3+0.18)}
+  }catch(e){}
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){
+  var h='',n=0;
+  orders.forEach(function(o){
+    var done=o.status==='対応済み';
+    if(onlyOpen&&done)return;
+    n++;
+    h+='<div class="card'+(done?' done':'')+'"><div class="top"><span class="seat">'+esc(o.seat)+'</span><span class="time">'+esc(o.time)+'</span></div>'
+     +'<div class="items">'+esc(o.items)+'</div>'
+     +(o.note?'<div class="note">備考：'+esc(o.note)+'</div>':'')
+     +'<div class="bot"><span class="total">合計 '+o.total.toLocaleString()+'円（お店で支払い）</span>'
+     +'<button class="btn" data-row="'+o.row+'" data-st="'+(done?'未対応':'対応済み')+'">'+(done?'もどす':'対応済みにする')+'</button></div></div>';
+  });
+  $('list').innerHTML=n?h:'<div id="empty">'+(onlyOpen?'未対応の注文はありません':'注文はまだありません')+'</div>';
+  $('tab').textContent=onlyOpen?'未対応だけ':'すべて表示';
+}
+function load(first){
+  api({action:'list',pass:pass}).then(function(r){
+    if(!r.ok){
+      if(first){$('msg').textContent=r.error==='locked'?'まちがいが多いので、10分ほど待ってください。':'パスワードがちがいます。';ss('p',null);return}
+      if(r.error==='pass'||r.error==='locked'){logout();return}
+      $('stat').textContent='読み込みに失敗しました';return;
+    }
+    if(first){$('login').style.display='none';$('app').style.display='block';ss('p',pass);timer=setInterval(function(){load(false)},10000)}
+    var open=r.orders.filter(function(o){return o.status!=='対応済み'}).map(function(o){return o.row});
+    if(seen!==null){var fresh=open.some(function(x){return seen.indexOf(x)<0});if(fresh)beep()}
+    seen=open;orders=r.orders;render();
+    var d=new Date();$('stat').textContent='更新 '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+'（10秒ごとに自動更新）';
+  }).catch(function(){if(first)$('msg').textContent='つながりませんでした。電波を確認してください。';else $('stat').textContent='つながっていません（自動でやり直します）'});
+}
+function logout(){ss('p',null);pass='';seen=null;if(timer)clearInterval(timer);location.reload()}
+$('go').onclick=function(){pass=$('pw').value.trim();if(!pass)return;$('msg').textContent='確認中…';load(true)};
+$('pw').onkeydown=function(e){if(e.key==='Enter')$('go').onclick()};
+$('tab').onclick=function(){onlyOpen=!onlyOpen;render()};
+$('snd').onclick=function(){soundOn=!soundOn;this.textContent='音：'+(soundOn?'ON':'OFF');this.className=soundOn?'on':'';if(soundOn)beep()};
+$('out').onclick=logout;
+$('list').onclick=function(e){
+  var b=e.target.closest?e.target.closest('.btn'):null;if(!b)return;
+  b.disabled=true;
+  api({action:'done',pass:pass,row:Number(b.getAttribute('data-row')),status:b.getAttribute('data-st')})
+    .then(function(r){if(r.ok)load(false);else{b.disabled=false;$('stat').textContent='変更できませんでした'}})
+    .catch(function(){b.disabled=false;$('stat').textContent='変更できませんでした'});
+};
+var sp=ss('p');if(sp){pass=sp;load(true)}
+</script></body></html>
