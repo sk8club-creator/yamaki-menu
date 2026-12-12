@@ -20,6 +20,33 @@ body{margin:0;background:#FBF7EF}
 .ch:hover{background:#B3261E;color:#fff}
 .nd{display:inline-block;border:1px solid #B3261E;color:#B3261E;font-size:11px;line-height:1.2;padding:0 3px;margin-left:5px;font-weight:700}
 .nm{font-size:15px;line-height:1.7;padding:2px 0 6px}
+
+.ctl{flex:none;display:none;align-items:center;gap:2px;margin-left:6px}
+.ord .ctl{display:inline-flex}
+.ctl button{font:inherit;border:1.5px solid #1B1A17;background:#fff;color:#1B1A17;width:36px;height:36px;border-radius:50%;font-size:20px;line-height:1;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ctl button.add{background:#1B1A17;color:#fff}
+.ctl button:active{transform:scale(.94)}
+.ctl .q{min-width:26px;text-align:center;font-weight:700;font-size:16px}
+.ord .r{align-items:center}
+#bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#FBF7EF;border-top:1.5px solid #1B1A17}
+#bar button{display:block;width:100%;max-width:560px;margin:0 auto;font:inherit;font-weight:700;font-size:17px;border:0;background:#B3261E;color:#fff;padding:14px 8px;cursor:pointer}
+#sheet{display:none;position:fixed;inset:0;z-index:30;background:rgba(27,26,23,.55);overflow:auto}
+#sheet .box{max-width:560px;margin:0 auto;min-height:100%;box-sizing:border-box;background:#FBF7EF;padding:18px 16px calc(24px + env(safe-area-inset-bottom));font-family:'Noto Sans JP',sans-serif;color:#1B1A17}
+#sheet h3{margin:0 0 4px;font-family:'Noto Serif JP',serif;font-weight:900;font-size:22px}
+#sheet .seat{font-size:15px;font-weight:700;color:#B3261E;margin-bottom:10px}
+#sheet .ln{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px dotted #767676;font-size:15px}
+#sheet .ln span.nm2{flex:1}
+#sheet .tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:12px 0}
+#sheet textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;border:1.5px solid #1B1A17;background:#fff;padding:8px;min-height:64px}
+#sheet .warn{font-size:14px;color:#B3261E;font-weight:700;margin:8px 0}
+#sheet .note{font-size:13px;color:#555;line-height:1.6;margin:8px 0 12px}
+#sheet .go{display:block;width:100%;font:inherit;font-weight:700;font-size:18px;border:0;background:#B3261E;color:#fff;padding:15px;cursor:pointer;margin-top:8px}
+#sheet .go[disabled]{opacity:.5}
+#sheet .back{display:block;width:100%;font:inherit;font-size:16px;border:1.5px solid #1B1A17;background:#fff;color:#1B1A17;padding:12px;cursor:pointer;margin-top:10px}
+#msg{font-size:15px;font-weight:700;margin-top:8px;min-height:20px}
+#msg.err{color:#B3261E}
+#done{display:none;text-align:center;padding:30px 6px}
+#done h3{font-size:24px}
 </style>
 </head>
 <body>
@@ -42,111 +69,111 @@ body{margin:0;background:#FBF7EF}
   <div id="mix">
     <h2 class="sec">盛り合わせミックス</h2>
     <div style="display:flex;flex-direction:column;gap:10px">
-      <div class="cd" style="border-left:10px solid #B3261E"><div class="n">厳選牛赤身肉盛り・やみつき濃厚タレ</div><div style="font-weight:700;font-size:18px">赤ミックス</div><div style="font-size:15px">1人前 <b>1,000円</b>（約120g）<br>2人前 <b>1,900円</b>（約240g）</div></div>
-      <div class="cd" style="border-left:10px solid #1B1A17"><div class="n">新鮮牛ホルモン盛り・お肌プルプル</div><div style="font-weight:700;font-size:18px">白ミックス</div><div style="font-size:15px">1人前 <b>900円</b>（約120g）<br>2人前 <b>1,700円</b>（約240g）</div></div>
-      <div class="cd" style="border-left:10px solid #C2571A"><div class="n">国産鶏店主好み盛り・あそこが元気に！</div><div style="font-weight:700;font-size:18px">鶏ミックス</div><div style="font-size:15px">1人前 <b>600円</b>（約110g）<br>2人前 <b>1,100円</b>（約220g）</div></div>
-      <div class="cd" style="border-left:10px solid #2F6B3A"><div class="n">自家製辛味噌・一頭丸々内臓捌いてます</div><div style="font-weight:700;font-size:18px">豚ミックス</div><div style="font-size:15px">1人前 <b>500円</b>（約130g）<br>2人前 <b>900円</b>（約260g）</div></div>
+      <div class="cd" style="border-left:10px solid #B3261E"><div class="n">厳選牛赤身肉盛り・やみつき濃厚タレ</div><div style="font-weight:700;font-size:18px">赤ミックス</div><div style="font-size:15px"><div class="r"><span>1人前 <span class="n">（約120g）</span></span><i></i><b>1,000円</b><span class="ctl" data-n="赤ミックス 1人前" data-p="1000"></span></div><div class="r"><span>2人前 <span class="n">（約240g）</span></span><i></i><b>1,900円</b><span class="ctl" data-n="赤ミックス 2人前" data-p="1900"></span></div></div></div>
+      <div class="cd" style="border-left:10px solid #1B1A17"><div class="n">新鮮牛ホルモン盛り・お肌プルプル</div><div style="font-weight:700;font-size:18px">白ミックス</div><div style="font-size:15px"><div class="r"><span>1人前 <span class="n">（約120g）</span></span><i></i><b>900円</b><span class="ctl" data-n="白ミックス 1人前" data-p="900"></span></div><div class="r"><span>2人前 <span class="n">（約240g）</span></span><i></i><b>1,700円</b><span class="ctl" data-n="白ミックス 2人前" data-p="1700"></span></div></div></div>
+      <div class="cd" style="border-left:10px solid #C2571A"><div class="n">国産鶏店主好み盛り・あそこが元気に！</div><div style="font-weight:700;font-size:18px">鶏ミックス</div><div style="font-size:15px"><div class="r"><span>1人前 <span class="n">（約110g）</span></span><i></i><b>600円</b><span class="ctl" data-n="鶏ミックス 1人前" data-p="600"></span></div><div class="r"><span>2人前 <span class="n">（約220g）</span></span><i></i><b>1,100円</b><span class="ctl" data-n="鶏ミックス 2人前" data-p="1100"></span></div></div></div>
+      <div class="cd" style="border-left:10px solid #2F6B3A"><div class="n">自家製辛味噌・一頭丸々内臓捌いてます</div><div style="font-weight:700;font-size:18px">豚ミックス</div><div style="font-size:15px"><div class="r"><span>1人前 <span class="n">（約130g）</span></span><i></i><b>500円</b><span class="ctl" data-n="豚ミックス 1人前" data-p="500"></span></div><div class="r"><span>2人前 <span class="n">（約260g）</span></span><i></i><b>900円</b><span class="ctl" data-n="豚ミックス 2人前" data-p="900"></span></div></div></div>
     </div>
   </div>
 
   <div id="beef" style="display:flex;flex-direction:column;gap:26px">
     <div>
       <h2 class="sec">山形のブランド牛（100g）</h2>
-      <div class="r"><span>山形牛</span><i></i><b>1,290</b></div>
-      <div class="r"><span>蔵王牛 <span class="n">人気・ヘルシーで食べやすい</span></span><i></i><b>1,590</b></div>
-      <div class="r"><span>米沢牛</span><i></i><b>2,590</b></div>
+      <div class="r"><span>山形牛</span><i></i><b>1,290</b><span class="ctl" data-n="山形牛" data-p="1290"></span></div>
+      <div class="r"><span>蔵王牛 <span class="n">人気・ヘルシーで食べやすい</span></span><i></i><b>1,590</b><span class="ctl" data-n="蔵王牛" data-p="1590"></span></div>
+      <div class="r"><span>米沢牛</span><i></i><b>2,590</b><span class="ctl" data-n="米沢牛" data-p="2590"></span></div>
     </div>
     <div>
       <h2 class="sec">牛焼肉</h2>
-      <div class="r"><span>やまきカルビ</span><i></i><b>990</b></div>
-      <div class="r"><span>わさび醤油牛ハラミ</span><i></i><b>990</b></div>
-      <div class="r"><span>牛サガリ</span><i></i><b>980</b></div>
-      <div class="r"><span>辛味噌あぶら付きミノ</span><i></i><b>970</b></div>
-      <div class="r"><span>ネギ塩タン</span><i></i><b>940</b></div>
-      <div class="r"><span>厚切りタン</span><i></i><b>960</b></div>
-      <div class="r"><span>佐藤牛肉店の上タン</span><i></i><b>1,100</b></div>
-      <div class="r"><span>佐藤牛肉店の極上芯タン</span><i></i><b>1,590</b></div>
-      <div class="r"><span>佐藤牛肉店のネギ塩コリコリタン先</span><i></i><b>690</b></div>
+      <div class="r"><span>やまきカルビ</span><i></i><b>990</b><span class="ctl" data-n="やまきカルビ" data-p="990"></span></div>
+      <div class="r"><span>わさび醤油牛ハラミ</span><i></i><b>990</b><span class="ctl" data-n="わさび醤油牛ハラミ" data-p="990"></span></div>
+      <div class="r"><span>牛サガリ</span><i></i><b>980</b><span class="ctl" data-n="牛サガリ" data-p="980"></span></div>
+      <div class="r"><span>辛味噌あぶら付きミノ</span><i></i><b>970</b><span class="ctl" data-n="辛味噌あぶら付きミノ" data-p="970"></span></div>
+      <div class="r"><span>ネギ塩タン</span><i></i><b>940</b><span class="ctl" data-n="ネギ塩タン" data-p="940"></span></div>
+      <div class="r"><span>厚切りタン</span><i></i><b>960</b><span class="ctl" data-n="厚切りタン" data-p="960"></span></div>
+      <div class="r"><span>佐藤牛肉店の上タン</span><i></i><b>1,100</b><span class="ctl" data-n="佐藤牛肉店の上タン" data-p="1100"></span></div>
+      <div class="r"><span>佐藤牛肉店の極上芯タン</span><i></i><b>1,590</b><span class="ctl" data-n="佐藤牛肉店の極上芯タン" data-p="1590"></span></div>
+      <div class="r"><span>佐藤牛肉店のネギ塩コリコリタン先</span><i></i><b>690</b><span class="ctl" data-n="佐藤牛肉店のネギ塩コリコリタン先" data-p="690"></span></div>
     </div>
     <div>
       <h2 class="sec">豚焼肉</h2>
-      <div class="r"><span>豚タン一本焼き</span><i></i><b>790</b></div>
-      <div class="r"><span>サムギョプサルセット</span><i></i><b>1,500</b></div>
+      <div class="r"><span>豚タン一本焼き</span><i></i><b>790</b><span class="ctl" data-n="豚タン一本焼き" data-p="790"></span></div>
+      <div class="r"><span>サムギョプサルセット</span><i></i><b>1,500</b><span class="ctl" data-n="サムギョプサルセット" data-p="1500"></span></div>
       <div class="n">庄内豚バラ・サンチュ・うめちゃんキムチ・自家製辛みそ・ネギ・青森産にんにく</div>
     </div>
     <div>
       <h2 class="sec">国産鶏焼肉</h2>
-      <div class="r"><span>もも一枚焼き</span><i></i><b>890</b></div>
-      <div class="r"><span>にんにく鶏3種MIX（たれ or ネギ塩）</span><i></i><b>1,500</b></div>
-      <div class="nm">せせり・むね・ハラミ・ボンジリ・スナギモ・レバー・ハツ・ナンコツ　<b>各590</b></div>
+      <div class="r"><span>もも一枚焼き</span><i></i><b>890</b><span class="ctl" data-n="もも一枚焼き" data-p="890"></span></div>
+      <div class="r"><span>にんにく鶏3種MIX（たれ or ネギ塩）</span><i></i><b>1,500</b><span class="ctl" data-n="にんにく鶏3種MIX（たれ or ネギ塩）" data-p="1500" data-note="1"></span></div>
+      <div class="r"><span>せせり</span><i></i><b>590</b><span class="ctl" data-n="鶏せせり" data-p="590"></span></div><div class="r"><span>むね</span><i></i><b>590</b><span class="ctl" data-n="鶏むね" data-p="590"></span></div><div class="r"><span>ハラミ</span><i></i><b>590</b><span class="ctl" data-n="鶏ハラミ" data-p="590"></span></div><div class="r"><span>ボンジリ</span><i></i><b>590</b><span class="ctl" data-n="鶏ボンジリ" data-p="590"></span></div><div class="r"><span>スナギモ</span><i></i><b>590</b><span class="ctl" data-n="鶏スナギモ" data-p="590"></span></div><div class="r"><span>レバー</span><i></i><b>590</b><span class="ctl" data-n="鶏レバー" data-p="590"></span></div><div class="r"><span>ハツ</span><i></i><b>590</b><span class="ctl" data-n="鶏ハツ" data-p="590"></span></div><div class="r"><span>ナンコツ</span><i></i><b>590</b><span class="ctl" data-n="鶏ナンコツ" data-p="590"></span></div>
     </div>
   </div>
 
   <div id="raw">
     <h2 class="sec">刺し・生・一品</h2>
-    <div class="r"><span>新鮮牛レバー しゃぶしゃぶ</span><i></i><b>1,180</b></div>
-    <div class="r"><span>国産牛センマイ刺し</span><i></i><b>780</b></div>
-    <div class="r"><span>山形牛ハツ刺し</span><i></i><b>980</b></div>
-    <div class="r"><span>庄内豚タン刺し</span><i></i><b>680</b></div>
-    <div class="r"><span>蔵王牛もも低温調理レア ユッケ</span><i></i><b>1,280</b></div>
-    <div class="r"><span>焼肉屋の牛レバニラ炒め</span><i></i><b>980</b></div>
+    <div class="r"><span>新鮮牛レバー しゃぶしゃぶ</span><i></i><b>1,180</b><span class="ctl" data-n="新鮮牛レバー しゃぶしゃぶ" data-p="1180"></span></div>
+    <div class="r"><span>国産牛センマイ刺し</span><i></i><b>780</b><span class="ctl" data-n="国産牛センマイ刺し" data-p="780"></span></div>
+    <div class="r"><span>山形牛ハツ刺し</span><i></i><b>980</b><span class="ctl" data-n="山形牛ハツ刺し" data-p="980"></span></div>
+    <div class="r"><span>庄内豚タン刺し</span><i></i><b>680</b><span class="ctl" data-n="庄内豚タン刺し" data-p="680"></span></div>
+    <div class="r"><span>蔵王牛もも低温調理レア ユッケ</span><i></i><b>1,280</b><span class="ctl" data-n="蔵王牛もも低温調理レア ユッケ" data-p="1280"></span></div>
+    <div class="r"><span>焼肉屋の牛レバニラ炒め</span><i></i><b>980</b><span class="ctl" data-n="焼肉屋の牛レバニラ炒め" data-p="980"></span></div>
   </div>
 
   <div id="pot">
     <h2 class="sec">鍋・すき焼き（1人前）</h2>
     <div style="display:flex;flex-direction:column;gap:10px">
-      <div class="cd"><div style="font-weight:700;font-size:17px">山形牛すき焼き　1,980円</div><div class="n">山形牛・県産野菜・国産きのこ・豆腐・国産葱切り</div></div>
-      <div class="cd"><div style="font-weight:700;font-size:17px">米沢牛すき焼き　3,480円</div><div class="n">米沢牛・県産野菜・国産きのこ・豆腐・国産葱切り</div></div>
-      <div class="cd"><div style="font-weight:700;font-size:17px">国産牛もつ鍋　1,580円</div><div class="n">国産牛もつ・県産野菜・国産きのこ・豆腐</div></div>
+      <div class="cd"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div style="font-weight:700;font-size:17px">山形牛すき焼き　1,980円</div><span class="ctl" data-n="山形牛すき焼き" data-p="1980"></span></div><div class="n">山形牛・県産野菜・国産きのこ・豆腐・国産葱切り</div></div>
+      <div class="cd"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div style="font-weight:700;font-size:17px">米沢牛すき焼き　3,480円</div><span class="ctl" data-n="米沢牛すき焼き" data-p="3480"></span></div><div class="n">米沢牛・県産野菜・国産きのこ・豆腐・国産葱切り</div></div>
+      <div class="cd"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div style="font-weight:700;font-size:17px">国産牛もつ鍋　1,580円</div><span class="ctl" data-n="国産牛もつ鍋" data-p="1580"></span></div><div class="n">国産牛もつ・県産野菜・国産きのこ・豆腐</div></div>
     </div>
   </div>
 
   <div id="side" style="display:flex;flex-direction:column;gap:26px">
     <div>
       <h2 class="sec">一品料理</h2>
-      <div class="r"><span>鶏の唐揚げ</span><i></i><b>550</b></div>
-      <div class="r"><span>フライドポテト</span><i></i><b>590</b></div>
-      <div class="r"><span>五目春巻き</span><i></i><b>500</b></div>
-      <div class="r"><span>銀だこ風たこ焼き</span><i></i><b>550</b></div>
-      <div class="r"><span>海老とにんにくのアヒージョ</span><i></i><b>450</b></div>
-      <div class="r"><span>特製味噌牛すじ煮込み</span><i></i><b>600</b></div>
-      <div class="r"><span>山形牛芋煮</span><i></i><b>880</b></div>
-      <div class="r"><span>市場直送 梅水晶</span><i></i><b>490</b></div>
-      <div class="r"><span>市場直送 塩辛</span><i></i><b>480</b></div>
-      <div class="r"><span>やみつき冷奴</span><i></i><b>350</b></div>
-      <div class="r"><span>にしむら直送 韓国海苔</span><i></i><b>150</b></div>
+      <div class="r"><span>鶏の唐揚げ</span><i></i><b>550</b><span class="ctl" data-n="鶏の唐揚げ" data-p="550"></span></div>
+      <div class="r"><span>フライドポテト</span><i></i><b>590</b><span class="ctl" data-n="フライドポテト" data-p="590"></span></div>
+      <div class="r"><span>五目春巻き</span><i></i><b>500</b><span class="ctl" data-n="五目春巻き" data-p="500"></span></div>
+      <div class="r"><span>銀だこ風たこ焼き</span><i></i><b>550</b><span class="ctl" data-n="銀だこ風たこ焼き" data-p="550"></span></div>
+      <div class="r"><span>海老とにんにくのアヒージョ</span><i></i><b>450</b><span class="ctl" data-n="海老とにんにくのアヒージョ" data-p="450"></span></div>
+      <div class="r"><span>特製味噌牛すじ煮込み</span><i></i><b>600</b><span class="ctl" data-n="特製味噌牛すじ煮込み" data-p="600"></span></div>
+      <div class="r"><span>山形牛芋煮</span><i></i><b>880</b><span class="ctl" data-n="山形牛芋煮" data-p="880"></span></div>
+      <div class="r"><span>市場直送 梅水晶</span><i></i><b>490</b><span class="ctl" data-n="市場直送 梅水晶" data-p="490"></span></div>
+      <div class="r"><span>市場直送 塩辛</span><i></i><b>480</b><span class="ctl" data-n="市場直送 塩辛" data-p="480"></span></div>
+      <div class="r"><span>やみつき冷奴</span><i></i><b>350</b><span class="ctl" data-n="やみつき冷奴" data-p="350"></span></div>
+      <div class="r"><span>にしむら直送 韓国海苔</span><i></i><b>150</b><span class="ctl" data-n="にしむら直送 韓国海苔" data-p="150"></span></div>
     </div>
     <div>
       <h2 class="sec">サラダ・野菜・小鉢</h2>
-      <div class="r"><span>チョチョレギサラダ</span><i></i><b>590</b></div>
-      <div class="r"><span>サンチュ</span><i></i><b>380</b></div>
-      <div class="r"><span>パリぴ</span><i></i><b>380</b></div>
-      <div class="r"><span>もろきゅう</span><i></i><b>350</b></div>
-      <div class="r"><span>ナムル三種和え</span><i></i><b>390</b></div>
-      <div class="r"><span>うめちゃんキムチ</span><i></i><b>450</b></div>
-      <div class="r"><span>山形漬物</span><i></i><b>300</b></div>
-      <div class="r"><span>野菜焼き2種</span><i></i><b>400</b></div>
-      <div class="r"><span>青森産にんにくホイル焼き</span><i></i><b>400</b></div>
+      <div class="r"><span>チョチョレギサラダ</span><i></i><b>590</b><span class="ctl" data-n="チョチョレギサラダ" data-p="590"></span></div>
+      <div class="r"><span>サンチュ</span><i></i><b>380</b><span class="ctl" data-n="サンチュ" data-p="380"></span></div>
+      <div class="r"><span>パリぴ</span><i></i><b>380</b><span class="ctl" data-n="パリぴ" data-p="380"></span></div>
+      <div class="r"><span>もろきゅう</span><i></i><b>350</b><span class="ctl" data-n="もろきゅう" data-p="350"></span></div>
+      <div class="r"><span>ナムル三種和え</span><i></i><b>390</b><span class="ctl" data-n="ナムル三種和え" data-p="390"></span></div>
+      <div class="r"><span>うめちゃんキムチ</span><i></i><b>450</b><span class="ctl" data-n="うめちゃんキムチ" data-p="450"></span></div>
+      <div class="r"><span>山形漬物</span><i></i><b>300</b><span class="ctl" data-n="山形漬物" data-p="300"></span></div>
+      <div class="r"><span>野菜焼き2種</span><i></i><b>400</b><span class="ctl" data-n="野菜焼き2種" data-p="400"></span></div>
+      <div class="r"><span>青森産にんにくホイル焼き</span><i></i><b>400</b><span class="ctl" data-n="青森産にんにくホイル焼き" data-p="400"></span></div>
     </div>
     <div>
       <h2 class="sec">ごはん・麺・〆</h2>
-      <div class="r"><span>酒井家の山形米　小 200／中 300／大 400</span></div>
-      <div class="r"><span>ネギ塩TKG</span><i></i><b>580</b></div>
-      <div class="r"><span>焼きおにぎり茶漬</span><i></i><b>500</b></div>
-      <div class="r"><span>旨辛卵わかめスープ</span><i></i><b>350</b></div>
-      <div class="r"><span>ハヤシライス時々カレー</span><i></i><b>650</b></div>
-      <div class="r"><span>美味さ凝縮ビビンバ</span><i></i><b>650</b></div>
-      <div class="r"><span>ネギ塩牛タン丼 <span class="n">数量限定</span></span><i></i><b>990</b></div>
-      <div class="r"><span>やまき冷麺　ハーフ</span><i></i><b>780</b></div>
-      <div class="r"><span>やまき冷麺　普通</span><i></i><b>980</b></div>
-      <div class="r"><span>やまき冷麺　大盛り</span><i></i><b>1,100</b></div>
-      <div class="r"><span>やまきオリジナル醤油ラーメン <span class="n">数量限定</span></span><i></i><b>980</b></div>
-      <div class="r"><span>マイルド辛ラーメン</span><i></i><b>850</b></div>
+      <div class="r"><span>酒井家の山形米　小</span><i></i><b>200</b><span class="ctl" data-n="酒井家の山形米 小" data-p="200"></span></div><div class="r"><span>酒井家の山形米　中</span><i></i><b>300</b><span class="ctl" data-n="酒井家の山形米 中" data-p="300"></span></div><div class="r"><span>酒井家の山形米　大</span><i></i><b>400</b><span class="ctl" data-n="酒井家の山形米 大" data-p="400"></span></div>
+      <div class="r"><span>ネギ塩TKG</span><i></i><b>580</b><span class="ctl" data-n="ネギ塩TKG" data-p="580"></span></div>
+      <div class="r"><span>焼きおにぎり茶漬</span><i></i><b>500</b><span class="ctl" data-n="焼きおにぎり茶漬" data-p="500"></span></div>
+      <div class="r"><span>旨辛卵わかめスープ</span><i></i><b>350</b><span class="ctl" data-n="旨辛卵わかめスープ" data-p="350"></span></div>
+      <div class="r"><span>ハヤシライス時々カレー</span><i></i><b>650</b><span class="ctl" data-n="ハヤシライス時々カレー" data-p="650"></span></div>
+      <div class="r"><span>美味さ凝縮ビビンバ</span><i></i><b>650</b><span class="ctl" data-n="美味さ凝縮ビビンバ" data-p="650"></span></div>
+      <div class="r"><span>ネギ塩牛タン丼 <span class="n">数量限定</span></span><i></i><b>990</b><span class="ctl" data-n="ネギ塩牛タン丼" data-p="990"></span></div>
+      <div class="r"><span>やまき冷麺　ハーフ</span><i></i><b>780</b><span class="ctl" data-n="やまき冷麺　ハーフ" data-p="780"></span></div>
+      <div class="r"><span>やまき冷麺　普通</span><i></i><b>980</b><span class="ctl" data-n="やまき冷麺　普通" data-p="980"></span></div>
+      <div class="r"><span>やまき冷麺　大盛り</span><i></i><b>1,100</b><span class="ctl" data-n="やまき冷麺　大盛り" data-p="1100"></span></div>
+      <div class="r"><span>やまきオリジナル醤油ラーメン <span class="n">数量限定</span></span><i></i><b>980</b><span class="ctl" data-n="やまきオリジナル醤油ラーメン" data-p="980"></span></div>
+      <div class="r"><span>マイルド辛ラーメン</span><i></i><b>850</b><span class="ctl" data-n="マイルド辛ラーメン" data-p="850"></span></div>
     </div>
     <div>
       <h2 class="sec">デザート・トッピング</h2>
-      <div class="r"><span>季節のアイス／今日のフルーツシャーベット</span><i></i><b>300</b></div>
-      <div class="r"><span>追加トッピング（ネギ塩／韓国のり／自家製辛みそ／ごま油と塩）</span><i></i><b>各100</b></div>
+      <div class="r"><span>季節のアイス／今日のフルーツシャーベット</span><i></i><b>300</b><span class="ctl" data-n="季節のアイス／今日のフルーツシャーベット" data-p="300" data-note="1"></span></div>
+      <div class="r"><span>追加トッピング　ネギ塩</span><i></i><b>100</b><span class="ctl" data-n="追加トッピング ネギ塩" data-p="100"></span></div><div class="r"><span>追加トッピング　韓国のり</span><i></i><b>100</b><span class="ctl" data-n="追加トッピング 韓国のり" data-p="100"></span></div><div class="r"><span>追加トッピング　自家製辛みそ</span><i></i><b>100</b><span class="ctl" data-n="追加トッピング 自家製辛みそ" data-p="100"></span></div><div class="r"><span>追加トッピング　ごま油と塩</span><i></i><b>100</b><span class="ctl" data-n="追加トッピング ごま油と塩" data-p="100"></span></div>
     </div>
   </div>
 
@@ -156,50 +183,199 @@ body{margin:0;background:#FBF7EF}
       <div class="cd">
         <div style="font-weight:700;font-size:17px">120分　2,500円<span class="n">　ビール付き 2,720円</span></div>
         <div style="font-weight:700;font-size:17px">90分　2,170円<span class="n">　ビール付き 2,610円</span></div>
-        <div class="n">30分前ラストオーダー　<span class="nd" style="margin:0 3px 0 0">飲</span>マークのドリンクが対象です。テーブルチャージ 200円</div>
+        <div class="n" style="color:#B3261E;font-weight:700">飲み放題のお申し込みは、スタッフにお声がけください。</div><div class="n">30分前ラストオーダー　<span class="nd" style="margin:0 3px 0 0">飲</span>マークのドリンクが対象です。テーブルチャージ 200円</div>
       </div>
     </div>
     <div>
       <h2 class="sec">ビール・サワー・ハイボール</h2>
-      <div class="r"><span>神泡のプレミアムモルツ<span class="nd">飲</span></span><i></i><b>590</b></div>
-      <div class="r"><span>シャンディガフ<span class="nd">飲</span></span><i></i><b>590</b></div>
-      <div class="r"><span>オールフリー</span><i></i><b>490</b></div>
-      <div class="r"><span>こだわり酒場のレモンサワー<span class="nd">飲</span></span><i></i><b>500</b></div>
-      <div class="r"><span>コーク／ジンジャー／メロン／トニックレモンサワー</span><i></i><b>500</b></div>
-      <div class="r"><span>ジムビームハイボール<span class="nd">飲</span></span><i></i><b>500</b></div>
-      <div class="r"><span>コーク／ジンジャー／メロン／トニックハイボール</span><i></i><b>590</b></div>
-      <div class="r"><span>角ハイボール</span><i></i><b>590</b></div>
-      <div class="r"><span>角レモンハイボール</span><i></i><b>650</b></div>
+      <div class="r"><span>神泡のプレミアムモルツ<span class="nd">飲</span></span><i></i><b>590</b><span class="ctl" data-n="神泡のプレミアムモルツ" data-p="590"></span></div>
+      <div class="r"><span>シャンディガフ<span class="nd">飲</span></span><i></i><b>590</b><span class="ctl" data-n="シャンディガフ" data-p="590"></span></div>
+      <div class="r"><span>オールフリー</span><i></i><b>490</b><span class="ctl" data-n="オールフリー" data-p="490"></span></div>
+      <div class="r"><span>こだわり酒場のレモンサワー<span class="nd">飲</span></span><i></i><b>500</b><span class="ctl" data-n="こだわり酒場のレモンサワー" data-p="500"></span></div>
+      <div class="r"><span>コーク／ジンジャー／メロン／トニックレモンサワー</span><i></i><b>500</b><span class="ctl" data-n="コーク／ジンジャー／メロン／トニックレモンサワー" data-p="500" data-note="1"></span></div>
+      <div class="r"><span>ジムビームハイボール<span class="nd">飲</span></span><i></i><b>500</b><span class="ctl" data-n="ジムビームハイボール" data-p="500"></span></div>
+      <div class="r"><span>コーク／ジンジャー／メロン／トニックハイボール</span><i></i><b>590</b><span class="ctl" data-n="コーク／ジンジャー／メロン／トニックハイボール" data-p="590" data-note="1"></span></div>
+      <div class="r"><span>角ハイボール</span><i></i><b>590</b><span class="ctl" data-n="角ハイボール" data-p="590"></span></div>
+      <div class="r"><span>角レモンハイボール</span><i></i><b>650</b><span class="ctl" data-n="角レモンハイボール" data-p="650"></span></div>
     </div>
     <div>
       <h2 class="sec">焼酎・梅酒</h2>
-      <div class="r"><span>ウーロンハイ／緑茶ハイ／ジャスミンハイ<span class="nd">飲</span></span><i></i><b>500</b></div>
-      <div class="r"><span>大隅（芋・麦）ソーダ／ロック／水割り</span><i></i><b>500</b></div>
-      <div class="r"><span>南高梅酒 ソーダ／ロック</span><i></i><b>500</b></div>
-      <div class="r"><span>魔王</span><i></i><b>900</b></div>
+      <div class="r"><span>ウーロンハイ／緑茶ハイ／ジャスミンハイ<span class="nd">飲</span></span><i></i><b>500</b><span class="ctl" data-n="ウーロンハイ／緑茶ハイ／ジャスミンハイ" data-p="500" data-note="1"></span></div>
+      <div class="r"><span>大隅（芋・麦）ソーダ／ロック／水割り</span><i></i><b>500</b><span class="ctl" data-n="大隅（芋・麦）ソーダ／ロック／水割り" data-p="500" data-note="1"></span></div>
+      <div class="r"><span>南高梅酒 ソーダ／ロック</span><i></i><b>500</b><span class="ctl" data-n="南高梅酒 ソーダ／ロック" data-p="500" data-note="1"></span></div>
+      <div class="r"><span>魔王</span><i></i><b>900</b><span class="ctl" data-n="魔王" data-p="900"></span></div>
     </div>
     <div>
       <h2 class="sec">ジン・カクテル　<span class="n" style="font-family:'Noto Sans JP',sans-serif;font-weight:400">各450</span></h2>
-      <div class="nm">ジンロック／ジンリッキー／ジントニック／ジンバック／ジンコーラ／ジンメロン／レゲエパンチ／ファジーネーブル／ピーチソーダ／ピーチトニック／ピーチコーラ／ピーチジンジャー／ピーチメロン</div>
+      <div class="r"><span>ジンロック</span><i></i><b>450</b><span class="ctl" data-n="ジンロック" data-p="450"></span></div><div class="r"><span>ジンリッキー</span><i></i><b>450</b><span class="ctl" data-n="ジンリッキー" data-p="450"></span></div><div class="r"><span>ジントニック</span><i></i><b>450</b><span class="ctl" data-n="ジントニック" data-p="450"></span></div><div class="r"><span>ジンバック</span><i></i><b>450</b><span class="ctl" data-n="ジンバック" data-p="450"></span></div><div class="r"><span>ジンコーラ</span><i></i><b>450</b><span class="ctl" data-n="ジンコーラ" data-p="450"></span></div><div class="r"><span>ジンメロン</span><i></i><b>450</b><span class="ctl" data-n="ジンメロン" data-p="450"></span></div><div class="r"><span>レゲエパンチ</span><i></i><b>450</b><span class="ctl" data-n="レゲエパンチ" data-p="450"></span></div><div class="r"><span>ファジーネーブル</span><i></i><b>450</b><span class="ctl" data-n="ファジーネーブル" data-p="450"></span></div><div class="r"><span>ピーチソーダ</span><i></i><b>450</b><span class="ctl" data-n="ピーチソーダ" data-p="450"></span></div><div class="r"><span>ピーチトニック</span><i></i><b>450</b><span class="ctl" data-n="ピーチトニック" data-p="450"></span></div><div class="r"><span>ピーチコーラ</span><i></i><b>450</b><span class="ctl" data-n="ピーチコーラ" data-p="450"></span></div><div class="r"><span>ピーチジンジャー</span><i></i><b>450</b><span class="ctl" data-n="ピーチジンジャー" data-p="450"></span></div><div class="r"><span>ピーチメロン</span><i></i><b>450</b><span class="ctl" data-n="ピーチメロン" data-p="450"></span></div>
     </div>
     <div>
       <h2 class="sec">ウイスキー・その他</h2>
-      <div class="r"><span>響</span><i></i><b>1,290</b></div>
-      <div class="r"><span>ラフロイグ10年</span><i></i><b>950</b></div>
-      <div class="r"><span>アードベック5年</span><i></i><b>900</b></div>
-      <div class="r"><span>知多</span><i></i><b>850</b></div>
-      <div class="r"><span>ジャックダニエル</span><i></i><b>600</b></div>
-      <div class="r"><span>テキーラ</span><i></i><b>600</b></div>
-      <div class="r"><span>コカボム</span><i></i><b>900</b></div>
+      <div class="r"><span>響</span><i></i><b>1,290</b><span class="ctl" data-n="響" data-p="1290"></span></div>
+      <div class="r"><span>ラフロイグ10年</span><i></i><b>950</b><span class="ctl" data-n="ラフロイグ10年" data-p="950"></span></div>
+      <div class="r"><span>アードベック5年</span><i></i><b>900</b><span class="ctl" data-n="アードベック5年" data-p="900"></span></div>
+      <div class="r"><span>知多</span><i></i><b>850</b><span class="ctl" data-n="知多" data-p="850"></span></div>
+      <div class="r"><span>ジャックダニエル</span><i></i><b>600</b><span class="ctl" data-n="ジャックダニエル" data-p="600"></span></div>
+      <div class="r"><span>テキーラ</span><i></i><b>600</b><span class="ctl" data-n="テキーラ" data-p="600"></span></div>
+      <div class="r"><span>コカボム</span><i></i><b>900</b><span class="ctl" data-n="コカボム" data-p="900"></span></div>
     </div>
     <div>
       <h2 class="sec">ソフトドリンク　<span class="n" style="font-family:'Noto Sans JP',sans-serif;font-weight:400">各290</span></h2>
-      <div class="nm">コーラ／ジンジャーエール／ウーロン茶／緑茶／ジャスミン茶／ファンタメロン／ファンタオレンジ／オレンジジュース／アップルジュース</div>
+      <div class="r"><span>コーラ</span><i></i><b>290</b><span class="ctl" data-n="コーラ" data-p="290"></span></div><div class="r"><span>ジンジャーエール</span><i></i><b>290</b><span class="ctl" data-n="ジンジャーエール" data-p="290"></span></div><div class="r"><span>ウーロン茶</span><i></i><b>290</b><span class="ctl" data-n="ウーロン茶" data-p="290"></span></div><div class="r"><span>緑茶</span><i></i><b>290</b><span class="ctl" data-n="緑茶" data-p="290"></span></div><div class="r"><span>ジャスミン茶</span><i></i><b>290</b><span class="ctl" data-n="ジャスミン茶" data-p="290"></span></div><div class="r"><span>ファンタメロン</span><i></i><b>290</b><span class="ctl" data-n="ファンタメロン" data-p="290"></span></div><div class="r"><span>ファンタオレンジ</span><i></i><b>290</b><span class="ctl" data-n="ファンタオレンジ" data-p="290"></span></div><div class="r"><span>オレンジジュース</span><i></i><b>290</b><span class="ctl" data-n="オレンジジュース" data-p="290"></span></div><div class="r"><span>アップルジュース</span><i></i><b>290</b><span class="ctl" data-n="アップルジュース" data-p="290"></span></div>
     </div>
     <div class="cd" style="font-size:14px;line-height:1.7">ワイン・日本酒・山形ワイン・地酒・ウイスキー・シャンパンも各種ございます。お気軽にスタッフまでお声がけください。<br><b>濃いめ　+100円</b></div>
   </div>
 
   <a href="#mix" style="text-align:center;color:#1B1A17;font-size:14px">↑ いちばん上へ</a>
 </div>
+
+<div id="bar"><button type="button" id="open">ご注文内容を確認する</button></div>
+<div id="sheet"><div class="box">
+  <div id="form">
+    <h3>ご注文の確認</h3>
+    <div class="seat" id="seatLabel"></div>
+    <div id="lines"></div>
+    <div class="tot"><span>合計（税込）</span><span id="total"></span></div>
+    <div id="needNote" class="warn" style="display:none">種類などが選べる品があります。下の「ご要望」に、種類を書いてください（例：コークハイボール）。</div>
+    <label for="note" style="font-size:14px;font-weight:700">ご要望（任意）</label>
+    <textarea id="note" maxlength="200" placeholder="例：タレ多めで、辛みそ抜きで"></textarea>
+    <div class="note">お支払いは、お帰りのときに、お店でお願いします（現金・クレジットカード・電子マネー・QRコード決済が使えます）。</div>
+    <div id="msg" role="status"></div>
+    <button type="button" class="go" id="send">この内容で注文する</button>
+    <button type="button" class="back" id="close">メニューに戻る</button>
+  </div>
+  <div id="done">
+    <h3>ご注文を受け付けました</h3>
+    <p style="font-size:16px;line-height:1.8">お料理ができるまで、少々お待ちください。<br>追加のご注文も、このまま続けてできます。<br>お支払いは、お店でお願いします。</p>
+    <button type="button" class="back" id="again">メニューに戻る</button>
+  </div>
+</div></div>
+<script>
+(function(){
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbyXklP3YYnYB-NxRB3PS5Nsv51O9L_m1HxBx7qLbs79Q9UIuTc6MNz3wZTUF9k1f7dM/exec";
+var SEATS = {t1:"テーブル1",t2:"テーブル2",t3:"テーブル3",c1:"カウンター1",c2:"カウンター2",c3:"カウンター3",c4:"カウンター4",c5:"カウンター5",c6:"カウンター6",c7:"カウンター7"};
+var code = (new URLSearchParams(location.search).get("s") || "").toLowerCase();
+var seat = SEATS[code] || "";
+if(!seat) return;
+document.body.classList.add("ord");
+var cart = {};
+var ctls = document.querySelectorAll(".ctl");
+function yen(n){return n.toLocaleString("ja-JP")+"円";}
+function qtyOf(k){return cart[k] ? cart[k].qty : 0;}
+function draw(el){
+  var k = el.dataset.n, q = qtyOf(k);
+  el.innerHTML = q ? '<button type="button" data-a="m" aria-label="減らす">−</button><span class="q">'+q+'</span><button type="button" data-a="p" aria-label="増やす">＋</button>'
+                   : '<button type="button" class="add" data-a="p" aria-label="追加">＋</button>';
+}
+function change(el, d){
+  var k = el.dataset.n;
+  var q = qtyOf(k) + d;
+  if(q > 20) q = 20;
+  if(q <= 0){ delete cart[k]; }
+  else { cart[k] = {name:k, price:+el.dataset.p, qty:q, note:!!el.dataset.note}; }
+  draw(el); refresh();
+}
+Array.prototype.forEach.call(ctls, function(el){
+  draw(el);
+  el.addEventListener("click", function(ev){
+    var a = ev.target.getAttribute && ev.target.getAttribute("data-a");
+    if(a) change(el, a === "p" ? 1 : -1);
+  });
+});
+function totals(){
+  var n=0, t=0, k;
+  for(k in cart){ n += cart[k].qty; t += cart[k].qty * cart[k].price; }
+  return {n:n, t:t};
+}
+function refresh(){
+  var s = totals();
+  var bar = document.getElementById("bar");
+  bar.style.display = s.n ? "block" : "none";
+  document.getElementById("open").textContent = "ご注文内容を確認する（" + s.n + "点　" + yen(s.t) + "）";
+  document.body.style.paddingBottom = s.n ? "84px" : "0";
+}
+function renderSheet(){
+  var box = document.getElementById("lines");
+  box.textContent = "";
+  var needNote = false, k;
+  for(k in cart){
+    (function(it){
+      if(it.note) needNote = true;
+      var row = document.createElement("div"); row.className = "ln";
+      var nm = document.createElement("span"); nm.className = "nm2"; nm.textContent = it.name;
+      var pr = document.createElement("span"); pr.textContent = yen(it.price * it.qty);
+      var c = document.createElement("span"); c.className = "ctl"; c.style.display = "inline-flex";
+      c.dataset.n = it.name; c.dataset.p = it.price; if(it.note) c.dataset.note = "1";
+      draw(c);
+      c.addEventListener("click", function(ev){
+        var a = ev.target.getAttribute && ev.target.getAttribute("data-a");
+        if(!a) return;
+        var src = null;
+        Array.prototype.forEach.call(ctls, function(e){ if(e.dataset.n === it.name) src = e; });
+        if(src) change(src, a === "p" ? 1 : -1);
+        if(!totals().n){ closeSheet(); } else { renderSheet(); }
+      });
+      row.appendChild(nm); row.appendChild(c); row.appendChild(pr);
+      box.appendChild(row);
+    })(cart[k]);
+  }
+  document.getElementById("total").textContent = yen(totals().t);
+  document.getElementById("needNote").style.display = needNote ? "block" : "none";
+  document.getElementById("seatLabel").textContent = "お席：" + seat;
+}
+function openSheet(){
+  document.getElementById("form").style.display = "block";
+  document.getElementById("done").style.display = "none";
+  document.getElementById("msg").textContent = "";
+  document.getElementById("msg").className = "";
+  renderSheet();
+  document.getElementById("sheet").style.display = "block";
+}
+function closeSheet(){ document.getElementById("sheet").style.display = "none"; }
+document.getElementById("open").addEventListener("click", openSheet);
+document.getElementById("close").addEventListener("click", closeSheet);
+document.getElementById("again").addEventListener("click", closeSheet);
+
+var sending = false;
+document.getElementById("send").addEventListener("click", function(){
+  if(sending) return;
+  var msg = document.getElementById("msg");
+  var note = document.getElementById("note").value.trim();
+  var needNote = false, items = [], k;
+  for(k in cart){ if(cart[k].note) needNote = true; items.push({name:cart[k].name, price:cart[k].price, qty:cart[k].qty}); }
+  if(!items.length) return;
+  if(needNote && !note){
+    msg.className = "err"; msg.textContent = "「ご要望」に、種類を書いてください。"; return;
+  }
+  sending = true;
+  var btn = document.getElementById("send");
+  btn.disabled = true; msg.className = ""; msg.textContent = "送っています…";
+  var done = function(ok, err){
+    sending = false; btn.disabled = false;
+    if(ok){
+      cart = {};
+      Array.prototype.forEach.call(ctls, draw);
+      refresh();
+      document.getElementById("note").value = "";
+      document.getElementById("form").style.display = "none";
+      document.getElementById("done").style.display = "block";
+    } else {
+      msg.className = "err";
+      msg.textContent = err === "too_fast"
+        ? "続けて送れません。15秒ほど待って、もう一度押してください。"
+        : "送れませんでした。お手数ですが、スタッフにお声がけください。";
+    }
+  };
+  var ctrl = new AbortController();
+  var timer = setTimeout(function(){ ctrl.abort(); }, 20000);
+  fetch(ENDPOINT, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
+                   body: JSON.stringify({seat:seat, items:items, note:note}), signal: ctrl.signal})
+    .then(function(r){ return r.json(); })
+    .then(function(j){ clearTimeout(timer); done(!!j.ok, j.error); })
+    .catch(function(){ clearTimeout(timer); done(false, "net"); });
+});
+refresh();
+})();
+</script>
 </body>
 </html>
