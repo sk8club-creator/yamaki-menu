@@ -23,7 +23,11 @@ header button.on{background:#b3261e;border-color:#b3261e}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .seat{font-size:26px;font-weight:700}
 .time{font-size:16px;color:#555}
-.items{white-space:pre-wrap;font-size:20px;line-height:1.5;margin:8px 0}
+.items{font-size:20px;line-height:1.5;margin:8px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #eee}
+.row.ok .name{color:#888;text-decoration:line-through}
+.ibtn{flex:none;min-width:76px;font-size:18px;padding:10px 14px;border-radius:10px;border:2px solid #2e7d32;background:#fff;color:#2e7d32}
+.row.ok .ibtn{background:#777;border-color:#777;color:#fff}
 .note{background:#fff3cd;border-radius:6px;padding:6px 8px;font-size:17px;margin-bottom:8px}
 .bot{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .total{font-size:17px;color:#444}
@@ -67,6 +71,14 @@ function beep(){
   }catch(e){}
 }
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function itemRows(o,allDone){
+  var ok=o.doneItems||[];
+  return String(o.items).split('\n').map(function(name,i){
+    var d=allDone||ok.indexOf(i)>=0;
+    return '<div class="row'+(d?' ok':'')+'"><span class="name">'+esc(name)+'</span>'
+      +'<button class="ibtn" data-row="'+o.row+'" data-i="'+i+'" data-done="'+(d?'0':'1')+'">'+(d?'もどす':'済')+'</button></div>';
+  }).join('');
+}
 function render(){
   var h='',n=0;
   orders.forEach(function(o){
@@ -74,10 +86,10 @@ function render(){
     if(onlyOpen&&done)return;
     n++;
     h+='<div class="card'+(done?' done':'')+'"><div class="top"><span class="seat">'+esc(o.seat)+'</span><span class="time">'+esc(o.time)+'</span></div>'
-     +'<div class="items">'+esc(o.items)+'</div>'
+     +'<div class="items">'+itemRows(o,done)+'</div>'
      +(o.note?'<div class="note">備考：'+esc(o.note)+'</div>':'')
      +'<div class="bot"><span class="total">合計 '+o.total.toLocaleString()+'円（お店で支払い）</span>'
-     +'<button class="btn" data-row="'+o.row+'" data-st="'+(done?'未対応':'対応済み')+'">'+(done?'もどす':'対応済みにする')+'</button></div></div>';
+     +'<button class="btn" data-row="'+o.row+'" data-st="'+(done?'未対応':'対応済み')+'">'+(done?'全部もどす':'全部対応済みにする')+'</button></div></div>';
   });
   $('list').innerHTML=n?h:'<div id="empty">'+(onlyOpen?'未対応の注文はありません':'注文はまだありません')+'</div>';
   $('tab').textContent=onlyOpen?'未対応だけ':'すべて表示';
@@ -103,6 +115,14 @@ $('tab').onclick=function(){onlyOpen=!onlyOpen;render()};
 $('snd').onclick=function(){soundOn=!soundOn;this.textContent='音：'+(soundOn?'ON':'OFF');this.className=soundOn?'on':'';if(soundOn)beep()};
 $('out').onclick=logout;
 $('list').onclick=function(e){
+  var ib=e.target.closest?e.target.closest('.ibtn'):null;
+  if(ib){
+    ib.disabled=true;
+    api({action:'item',pass:pass,row:Number(ib.getAttribute('data-row')),index:Number(ib.getAttribute('data-i')),done:ib.getAttribute('data-done')==='1'})
+      .then(function(r){if(r.ok)load(false);else{ib.disabled=false;$('stat').textContent='変更できませんでした'}})
+      .catch(function(){ib.disabled=false;$('stat').textContent='変更できませんでした'});
+    return;
+  }
   var b=e.target.closest?e.target.closest('.btn'):null;if(!b)return;
   b.disabled=true;
   api({action:'done',pass:pass,row:Number(b.getAttribute('data-row')),status:b.getAttribute('data-st')})
