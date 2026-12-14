@@ -94,7 +94,20 @@ function render(){
   $('list').innerHTML=n?h:'<div id="empty">'+(onlyOpen?'未対応の注文はありません':'注文はまだありません')+'</div>';
   $('tab').textContent=onlyOpen?'未対応だけ':'すべて表示';
 }
+// 押した瞬間に画面を変えて、保存は裏で順番に送る
+var pending=0,ver=0,failed=false,queue=Promise.resolve();
+function change(body,apply){
+  apply();render();
+  pending++;ver++;failed=false;$('stat').textContent='保存中…';
+  queue=queue.then(function(){return api(body)})
+    .then(function(r){if(!r.ok)failed=true})
+    .catch(function(){failed=true})
+    .then(function(){pending--;ver++;if(!pending)load(false)});
+}
+function find(row){return orders.filter(function(o){return o.row===row})[0]}
+function reopen(o){o.status='未対応';if(seen&&seen.indexOf(o.row)<0)seen.push(o.row)}
 function load(first){
+  var v=ver;
   api({action:'list',pass:pass}).then(function(r){
     if(!r.ok){
       if(first){$('msg').textContent=r.error==='locked'?'まちがいが多いので、10分ほど待ってください。':'パスワードがちがいます。';ss('p',null);return}
@@ -102,10 +115,11 @@ function load(first){
       $('stat').textContent='読み込みに失敗しました';return;
     }
     if(first){$('login').style.display='none';$('app').style.display='block';ss('p',pass);timer=setInterval(function(){load(false)},10000)}
+    if(!first&&(pending||v!==ver))return; // 保存中の古い一覧は使わない
     var open=r.orders.filter(function(o){return o.status!=='対応済み'}).map(function(o){return o.row});
     if(seen!==null){var fresh=open.some(function(x){return seen.indexOf(x)<0});if(fresh)beep()}
     seen=open;orders=r.orders;render();
-    var d=new Date();$('stat').textContent='更新 '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+'（10秒ごとに自動更新）';
+    var d=new Date();$('stat').textContent='更新 '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+'（10秒ごとに自動更新）'+(failed?' ／ 保存できませんでした。もう一度押してください':'');
   }).catch(function(){if(first)$('msg').textContent='つながりませんでした。電波を確認してください。';else $('stat').textContent='つながっていません（自動でやり直します）'});
 }
 function logout(){ss('p',null);pass='';seen=null;if(timer)clearInterval(timer);location.reload()}
@@ -115,19 +129,24 @@ $('tab').onclick=function(){onlyOpen=!onlyOpen;render()};
 $('snd').onclick=function(){soundOn=!soundOn;this.textContent='音：'+(soundOn?'ON':'OFF');this.className=soundOn?'on':'';if(soundOn)beep()};
 $('out').onclick=logout;
 $('list').onclick=function(e){
-  var ib=e.target.closest?e.target.closest('.ibtn'):null;
-  if(ib){
-    ib.disabled=true;
-    api({action:'item',pass:pass,row:Number(ib.getAttribute('data-row')),index:Number(ib.getAttribute('data-i')),done:ib.getAttribute('data-done')==='1'})
-      .then(function(r){if(r.ok)load(false);else{ib.disabled=false;$('stat').textContent='変更できませんでした'}})
-      .catch(function(){ib.disabled=false;$('stat').textContent='変更できませんでした'});
-    return;
+  var b=e.target.closest?e.target.closest('.ibtn,.btn'):null;if(!b)return;
+  var row=Number(b.getAttribute('data-row')),o=find(row);if(!o)return;
+  if(b.className==='ibtn'){
+    var i=Number(b.getAttribute('data-i')),d=b.getAttribute('data-done')==='1';
+    change({action:'item',pass:pass,row:row,index:i,done:d},function(){
+      var n=String(o.items).split('\n').length;
+      var list=(o.doneItems||[]).filter(function(x){return x!==i});
+      if(d)list.push(i);
+      o.doneItems=list;
+      if(list.length===n)o.status='対応済み';else reopen(o);
+    });
+  }else{
+    var st=b.getAttribute('data-st');
+    change({action:'done',pass:pass,row:row,status:st},function(){
+      if(st==='対応済み'){o.status=st;o.doneItems=String(o.items).split('\n').map(function(x,k){return k})}
+      else{reopen(o);o.doneItems=[]}
+    });
   }
-  var b=e.target.closest?e.target.closest('.btn'):null;if(!b)return;
-  b.disabled=true;
-  api({action:'done',pass:pass,row:Number(b.getAttribute('data-row')),status:b.getAttribute('data-st')})
-    .then(function(r){if(r.ok)load(false);else{b.disabled=false;$('stat').textContent='変更できませんでした'}})
-    .catch(function(){b.disabled=false;$('stat').textContent='変更できませんでした'});
 };
 var sp=ss('p');if(sp){pass=sp;load(true)}
 </script></body></html>
